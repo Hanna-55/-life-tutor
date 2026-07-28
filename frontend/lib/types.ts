@@ -62,3 +62,26 @@ export interface ChatResponse {
   reply: string;
   sources: string[];
 }
+
+export interface Conversation {
+  id: string;
+  title: string;
+  messages: { role: "user" | "assistant"; content: string; sources?: string[] }[];
+  created_at: string;
+}
+
+export interface ConversationListItem {
+  id: string;
+  title: string;
+  message_count: number;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface DecisionAnalysis {
+  prediction_accuracy: string;
+  decision_patterns: string;
+  recurring_errors: string;
+  success_strategies: string;
+  summary: string;
+}

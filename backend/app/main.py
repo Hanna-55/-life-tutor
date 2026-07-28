@@ -4,7 +4,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 
-from app.api import chat, events, insights, memories
+from app.api import chat, conversations, events, insights, memories
 from app.core.database import init_db
 
 
@@ -34,6 +34,7 @@ app.add_middleware(
 app.include_router(events.router)
 app.include_router(memories.router)
 app.include_router(chat.router)
+app.include_router(conversations.router)
 app.include_router(insights.router)
 
 

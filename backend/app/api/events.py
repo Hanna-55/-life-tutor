@@ -17,6 +17,7 @@ from app.services.event_service import (
     review_decision,
     update_event,
 )
+from app.services.decision_analyzer import analyze_decisions
 from app.services.memory_extractor import extract_memories_from_event
 
 router = APIRouter(prefix="/api/events", tags=["events"])
@@ -111,3 +112,11 @@ async def review_decision_endpoint(
     if not event:
         raise HTTPException(status_code=404, detail="决策不存在或类型不是 decision")
     return EventResponse.model_validate(event)
+
+
+@router.get("/decisions/analyze")
+async def analyze_decisions_endpoint(
+    db: AsyncSession = Depends(get_db),
+):
+    """Analyze all decision records for patterns."""
+    return await analyze_decisions(db)

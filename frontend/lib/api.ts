@@ -1,5 +1,8 @@
 import type {
   ChatResponse,
+  Conversation,
+  ConversationListItem,
+  DecisionAnalysis,
   Event,
   Insight,
   LongTermMemory,
@@ -42,6 +45,10 @@ export const api = {
   reviewDecision: (id: string, data: Record<string, unknown>): Promise<Event> =>
     request(`/events/${id}/review`, { method: "PUT", body: JSON.stringify(data) }),
 
+  // Decision analysis
+  analyzeDecisions: (): Promise<DecisionAnalysis> =>
+    request("/events/decisions/analyze"),
+
   // Memories
   createShortTerm: (data: Record<string, unknown>): Promise<ShortTermItem> =>
     request("/memories/short-term", { method: "POST", body: JSON.stringify(data) }),
@@ -52,6 +59,27 @@ export const api = {
     const qs = params ? "?" + new URLSearchParams(params).toString() : "";
     return request(`/memories/long-term${qs}`);
   },
+
+  // Conversations
+  createConversation: (title?: string): Promise<Conversation> =>
+    request(`/conversations${title ? `?title=${encodeURIComponent(title)}` : ""}`, {
+      method: "POST",
+    }),
+
+  listConversations: (): Promise<ConversationListItem[]> =>
+    request("/conversations"),
+
+  getConversation: (id: string): Promise<Conversation> =>
+    request(`/conversations/${id}`),
+
+  saveMessages: (id: string, messages: Record<string, unknown>[]): Promise<void> =>
+    request(`/conversations/${id}/messages`, {
+      method: "PUT",
+      body: JSON.stringify(messages),
+    }),
+
+  deleteConversation: (id: string): Promise<void> =>
+    request(`/conversations/${id}`, { method: "DELETE" }),
 
   // Chat
   chat: (message: string): Promise<ChatResponse> =>
